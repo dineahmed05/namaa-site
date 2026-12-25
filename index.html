@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نَماء — خطوتك تصنع أثرًا</title>
+<meta name="description" content="تطبيق أندرويد عربي هادئ للأهداف والمهام والعادات والعدّادات والدفتر والتركيز. جرّبه هنا ثم حمّله.">
+<meta name="theme-color" content="#FBF3E4">
+<style>
+:root{--bg:#FBF3E4;--card:#FFFAF0;--ink:#3A2E1C;--pri:#8A5A2B;--on:#fff;--soft:#F3E3C6;--muted:#8B7B63;--line:#EBDDC2;--acc:#C9822B;--dan:#C4584B;--tint:color-mix(in srgb,var(--pri) 16%,transparent);--edge:color-mix(in srgb,var(--pri) 38%,transparent);--fs:1}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(16px * var(--fs));background:var(--bg)}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .3s,color .3s}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:var(--pri)}
+svg{display:block;flex:none}
+.app{max-width:520px;margin:auto;padding:12px 20px 190px;min-height:100vh}
+.head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.head>div:first-child{flex:1;min-width:0}
+.eyebrow{color:var(--pri);font-size:.75rem;font-weight:700}
+h1{font-size:1.7rem;font-weight:800;line-height:1.35}
+.sub{color:var(--muted);font-size:.82rem}
+.round{width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center}
+.logo{width:48px;height:48px;border-radius:15px;background:#102A27;display:grid;place-items:center;flex:none}
+.sec{display:flex;align-items:center;margin:18px 0 8px;font-weight:800;font-size:1rem}
+.sec span{flex:1}.sec button{color:var(--pri);font-size:.82rem;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:16px;background:var(--tint);border:1px solid var(--edge);color:var(--pri);font-weight:800;text-decoration:none;cursor:pointer}
+.btn.wide{width:100%}
+.dl{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:10px 12px;margin-bottom:14px}
+.dl div{flex:1;font-size:.78rem;line-height:1.5;color:var(--muted)}.dl b{display:block;color:var(--ink);font-size:.9rem}
+.tip{display:flex;gap:8px;align-items:center;background:var(--soft);color:var(--pri);border-radius:14px;padding:9px 12px;font-size:.78rem;margin-bottom:12px}
+.bar{height:6px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:8px;transition:width .4s}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}.chips::-webkit-scrollbar{display:none}
+.chip{height:36px;padding:0 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:.8rem;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex:none}
+.chip.on{background:var(--tint);border-color:var(--edge);color:var(--pri)}
+.swipe{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}.swipe:last-child{border:0}
+.under{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:.78rem;font-weight:800;opacity:0}
+.row{display:flex;align-items:center;gap:11px;padding:12px 2px;background:var(--card);position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .2s;-webkit-touch-callout:none}
+.row .t{flex:1;min-width:0;overflow-wrap:anywhere}.row small{display:block;color:var(--muted);font-size:.72rem}
+.done .t>b{text-decoration:line-through;color:var(--muted);font-weight:400}
+.row b{font-weight:600;font-size:.92rem}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--edge);display:grid;place-items:center;color:var(--pri);flex:none}
+.done>.chk,.chk.on{background:var(--tint)}
+.dot{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--pri);display:grid;place-items:center;flex:none}
+.pm{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.85rem}
+.pm button{width:36px;height:36px;border-radius:12px;background:var(--tint);border:1px solid var(--edge);color:var(--pri);display:grid;place-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{border-radius:20px;padding:16px;text-align:right;border:1px solid var(--line);background:color-mix(in srgb,var(--h) 16%,var(--card));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tool svg{color:var(--h);margin-bottom:12px}.tool b{display:block}.tool small{color:var(--muted);font-size:.74rem}
+.lift{opacity:.75;transform:scale(1.04);box-shadow:0 10px 24px #0003;z-index:5;position:relative}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:8px;overflow:hidden}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 14px;font-weight:800;font-size:.9rem;color:var(--ink)}
+summary::-webkit-details-marker{display:none}summary>svg:first-child{color:var(--pri)}summary span{flex:1}summary>svg:last-child{color:var(--muted);transition:transform .2s}
+details[open]>summary>svg:last-child{transform:rotate(180deg)}
+.body{padding:0 16px 14px;font-size:.84rem;color:var(--muted)}
+.body li{list-style:none;display:flex;gap:8px;margin:7px 0;align-items:flex-start}.body li svg{color:var(--pri);margin-top:5px}
+.body b{color:var(--ink)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.74rem}th,td{border:1px solid var(--line);padding:6px 7px;text-align:right;vertical-align:top}th{background:var(--soft);color:var(--ink)}
+.dock{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.dock>div{width:100%;max-width:520px;pointer-events:auto;background:var(--card);border-top:1px solid var(--line)}
+.cmd{padding:8px 12px 6px}.line{display:flex;gap:8px;align-items:center}
+.field{flex:1;min-width:0;height:48px;border-radius:26px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-size:.85rem;outline:0}
+.field:focus{border-color:var(--pri)}
+.send{width:52px;height:52px;border-radius:50%;background:var(--tint);color:var(--pri);display:grid;place-items:center;flex:none}
+#preview{font-size:.75rem;font-weight:700;color:var(--pri);display:flex;gap:6px;align-items:center;padding-bottom:6px}#preview:empty{display:none}
+nav{display:flex;padding:6px 0 calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:.69rem;color:var(--muted);gap:2px}
+nav i{width:56px;height:30px;border-radius:16px;display:grid;place-items:center;transition:background .2s}
+nav .on{color:var(--pri);font-weight:800}nav .on i{background:var(--soft)}
+.page{animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.veil{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px 20px 28px;animation:up .25s}@keyframes up{from{transform:translateY(60px);opacity:0}}
+.sheet h2{font-size:1.2rem;display:flex;align-items:center;margin-bottom:10px}.sheet h2 span{flex:1}
+.input{width:100%;min-height:46px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:8px 14px;outline:0}
+.snack{position:fixed;bottom:150px;left:16px;right:16px;max-width:488px;margin:auto;z-index:50;background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 16px;font-size:.82rem;display:flex;gap:12px;align-items:center}
+.snack span{flex:1}.snack button{color:var(--acc);font-weight:800}
+.notes{columns:2;column-gap:10px}.note{break-inside:avoid;cursor:pointer;text-align:right;width:100%;display:block}
+.note h3{font-size:.9rem;display:flex;gap:6px;align-items:center}.note p{font-size:.74rem;color:var(--muted);white-space:pre-line;max-height:7.5em;overflow:hidden;overflow-wrap:anywhere}
+.md h3{margin:8px 0 4px}.md blockquote{border-right:3px solid var(--pri);padding:2px 10px;color:var(--muted)}.md .box{display:flex;gap:8px;align-items:center;margin:4px 0;cursor:pointer}.md .tag{color:var(--pri);font-weight:700}.md{overflow-wrap:anywhere}
+.tools{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.tools button{width:40px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--pri);display:grid;place-items:center;font-weight:800;flex:none}
+.full{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:in .4s;overflow:hidden}
+.ring{position:relative;width:260px;height:260px;display:grid;place-items:center}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.clock{font-size:3.6rem;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.shade{position:absolute;bottom:0;left:0;right:0;width:100%;opacity:.14;color:var(--pri);pointer-events:none;animation:sway 7s ease-in-out infinite alternate;transform-origin:bottom}@keyframes sway{from{transform:skewX(-1.2deg)}to{transform:skewX(1.2deg)}}
+.breath{width:150px;height:150px;border-radius:50%;background:var(--tint);border:2px solid var(--edge);margin:40px auto;display:grid;place-items:center;font-weight:800;color:var(--pri);transition:transform 4s ease-in-out}
+.plants{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.plants button{aspect-ratio:1;border-radius:14px;background:var(--soft);color:var(--pri);display:grid;place-items:center}.plants .locked{opacity:.35}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;direction:ltr}.heat i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center}.sw button.on{border-color:var(--pri);transform:scale(1.1)}
+.toggle{display:flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer;width:100%;text-align:right}.toggle span{flex:1;font-size:.86rem}
+.toggle i{width:46px;height:26px;border-radius:20px;background:var(--line);position:relative}.toggle i:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--card);top:3px;right:3px;transition:right .2s}.toggle.on i{background:var(--pri)}.toggle.on i:after{right:23px}
+.center{text-align:center}.muted{color:var(--muted);font-size:.8rem}
+.calm .extra{display:none}.detail-only{display:none}.detailed .detail-only{display:block}
+.hide .n{filter:blur(6px)}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="dock"><div>
+<div class="cmd">
+<div id="preview"></div>
+<form class="line" id="form"><input class="field" id="cmd" autocomplete="off" maxlength="200" placeholder="اكتب: خطوة، هدف، عدّاد…" aria-label="شريط الكتابة"><button class="send" id="send" aria-label="أضف"></button></form>
+</div>
+<nav id="nav"></nav>
+</div></div>
+<noscript><p style="padding:20px">فعّل JavaScript لتجربة نَماء. <a href="https://github.com/dineahmed05/namaa-site/releases/latest/download/namaa.apk">حمّل التطبيق</a></p></noscript>
+<script>
+const NI={"home": "M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10", "target": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z", "timer": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2", "hash": "M4 9h16 M4 15h16 M10 3L8 21 M16 3l-2 18", "chart": "M18 20V10 M12 20V4 M6 20v-6", "sliders": "M4 21v-7 M4 10V3 M12 21v-9 M12 8V3 M20 21v-5 M20 12V3 M1 14h6 M9 8h6 M17 16h6", "plus": "M12 5v14 M5 12h14", "minus": "M5 12h14", "x": "M18 6L6 18 M6 6l12 12", "check": "M20 6L9 17l-5-5", "more": "M12 5h.01 M12 12h.01 M12 19h.01", "calendar": "M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M16 2v4 M8 2v4 M3 10h18", "bell": "M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9 M13.73 21a2 2 0 0 1-3.46 0", "moon": "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z", "wind": "M9.59 4.59A2 2 0 1 1 11 8H2 M12.59 19.41A2 2 0 1 0 14 16H2 M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2", "zap": "M13 2L3 14h9l-1 8 10-12h-9l1-8z", "edit": "M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z", "share": "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M8.59 13.51l6.83 3.98 M15.41 6.51l-6.82 3.98", "copy": "M20 9h-9a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1", "send": "M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z", "reset": "M1 4v6h6 M3.51 15a9 9 0 1 0 2.13-9.36L1 10", "trash": "M3 6h18 M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6 M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2 M10 11v6 M14 11v6", "droplet": "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z", "book": "M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z", "heart": "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z", "sun": "M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z M12 1v2 M12 21v2 M4.22 4.22l1.42 1.42 M18.36 18.36l1.42 1.42 M1 12h2 M21 12h2 M4.22 19.78l1.42-1.42 M18.36 5.64l1.42-1.42", "search": "M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M21 21l-4.35-4.35", "flag": "M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z M4 22v-7", "pin": "M8 3h8l-1 2v5l3 3v1H6v-1l3-3V5z M12 14v7", "star": "M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z", "snow": "M12 2v20 M2 12h20 M4.93 4.93l14.14 14.14 M19.07 4.93L4.93 19.07", "leaf": "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12", "flame": "M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z", "sprout": "M7 20h10 M12 20V11 M12 12C12 8 9 6 5 6c0 4 3 6 7 6z M12 10c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z", "feather": "M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z M16 8L2 22 M17.5 15H9", "mountain": "M8 3l4 8 5-5 5 15H2L8 3z", "seed": "M12 20a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M5 22h14", "tree": "M17 14l3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17z M12 22v-3", "repeat": "M17 2l4 4-4 4 M3 11v-1a4 4 0 0 1 4-4h14 M7 22l-4-4 4-4 M21 13v1a4 4 0 0 1-4 4H3", "note": "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8", "scale": "M16 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z M2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1z M7 21h10 M12 3v18 M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2", "bulb": "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5 M9 18h6 M10 22h4", "checkCircle": "M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3", "circle": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "up": "M18 15l-6-6-6 6", "down": "M6 9l6 6 6-6", "play": "M6 3l14 9-14 9V3z", "pause": "M6 4h4v16H6z M14 4h4v16h-4z", "help": "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3 M12 17h.01", "mic": "M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z M19 10v2a7 7 0 0 1-14 0v-2 M12 19v3", "palm": "M12 22V11 M12 11C9 9 6 9 3 11 M12 11C15 9 18 9 21 11 M12 11C10 7 8 6 6 5 M12 11C14 7 16 6 18 5 M12 11V4 M9 22h6", "cypress": "M12 2C9 7 8.5 13 12 20C15.5 13 15 7 12 2z M12 20v3", "flower": "M12 7.4a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 1 0 0-4.2z M12.0 2.0a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 1 0 0-4.6z M16.95 5.59a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 1 0 0-4.6z M15.06 11.41a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 1 0 0-4.6z M8.94 11.41a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 1 0 0-4.6z M7.05 5.59a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 1 0 0-4.6z M12 14v8 M12 19c2 0 4-1 5-3", "cactus": "M9 22V7a3 3 0 0 1 6 0v15 M9 15H6a2 2 0 0 1-2-2v-3 M15 12h3a2 2 0 0 0 2-2V8 M7 22h10", "bamboo": "M9 22V2 M15 22V5 M7 8h4 M7 15h4 M13 11h4 M13 18h4 M9 4c-2 0-4-1-5-2 M15 7c2 0 4-1 5-2", "willow": "M12 22V8 M12 8C8 8 4 10 4 17 M12 8C16 8 20 10 20 17 M12 8C9.5 9 8.5 12 8.5 19 M12 8c2.5 1 3.5 4 3.5 11 M12 8V2", "lotus": "M12 20c-4 0-8-3-9-8 4 0 7 2 9 4 2-2 5-4 9-4-1 5-5 8-9 8z M12 16C9 14 9 9 12 4c3 5 3 10 0 12z M3 22h18", "mushroom": "M4 12a8 8 0 0 1 16 0z M10 12v7a2 2 0 0 0 4 0v-7 M8 9h.01 M12 6.5h.01 M15.5 9h.01", "olive": "M5 21C9 16 13 11 19 5 M9 15c-3 0-4-2-4-4 2 0 4 1 4 4z M13 11c-1-3 0-5 2-6 1 2 0 4-2 6z M16 8c3 0 4 2 4 4-2 0-4-1-4-4z", "cedar": "M12 2l-5 6h3l-4 5h3l-5 6h16l-5-6h3l-4-5h3z M12 19v3", "ancient": "M12 22v-9 M12 13c-3-1-5-3-6-6 3 0 5 1 6 3 M12 13c3-1 5-3 6-6-3 0-5 1-6 3 M12 10c-1-3 0-6 0-8 1 2 1 5 0 8 M5 22h14", "lock": "M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M7 11V7a5 5 0 0 1 10 0v4", "coin": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v12 M15 9H10.5a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3H9", "back": "M9 18l6-6-6-6", "gear": "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M4.9 19.1L7 17 M17 7l2.1-2.1", "sunflower": "M9.8 9a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z M15.60 9.00L18.40 9.00 M14.55 11.55L16.53 13.53 M12.00 12.60L12.00 15.40 M9.45 11.55L7.47 13.53 M8.40 9.00L5.60 9.00 M9.45 6.45L7.47 4.47 M12.00 5.40L12.00 2.60 M14.55 6.45L16.53 4.47 M12 11.2V22 M12 17c-3 0-5-1.5-5-4 3 0 5 1.5 5 4z", "rose": "M7.4 8.5a4.6 4.6 0 1 0 9.2 0a4.6 4.6 0 1 0 -9.2 0z M9.8 8.5a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0z M12 13.1V22 M12 18c2.5-.3 4-1.5 4.5-3.5-2.5 0-4 1.2-4.5 3.5z", "apple": "M5.5 10a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0 -13 0z M12 16.5V22 M9 22h6 M8.1 9a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z M13.6 11a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z M10.1 13a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z", "citrus": "M6 14a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z M12 8V5 M12 6c2-2.5 5-2.5 6.5-1.5-1.5 2.5-4.5 3-6.5 1.5z", "oak": "M4 10a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z M12 10a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z M7.5 6.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z M12 22v-9 M12 16l-3-2 M12 14l3-2", "grapes": "M6.5 10.5a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M9.9 10.5a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M13.3 10.5a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M8.2 14a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M11.6 14a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M9.9 17.5a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0z M12 8.4V3 M12 4.2c1.8-1.2 4-1.2 5.2 0", "wheat": "M12 22V5 M12 5c-1.2-1-1.2-2.5 0-3.5 1.2 1 1.2 2.5 0 3.5z M12 9c-2.5-.5-3.5-2.5-3.5-4.5 2.5.5 3.5 2.5 3.5 4.5z M12 9c2.5-.5 3.5-2.5 3.5-4.5-2.5.5-3.5 2.5-3.5 4.5z M12 13c-2.5-.5-3.5-2.5-3.5-4.5 2.5.5 3.5 2.5 3.5 4.5z M12 13c2.5-.5 3.5-2.5 3.5-4.5-2.5.5-3.5 2.5-3.5 4.5z M12 17c-2.5-.5-3.5-2.5-3.5-4.5 2.5.5 3.5 2.5 3.5 4.5z M12 17c2.5-.5 3.5-2.5 3.5-4.5-2.5.5-3.5 2.5-3.5 4.5z", "aloe": "M12 22C10 16 10 10 12 4c2 6 2 12 0 18z M12 22C8 18 6 14 6 9c3 2 5 6 6 13z M12 22c4-4 6-8 6-13-3 2-5 6-6 13z M5 22h14", "pomegranate": "M5.8 14a6.2 6.2 0 1 0 12.4 0a6.2 6.2 0 1 0 -12.4 0z M9.5 8.3l1.2 2.2 1.3-3 1.3 3 1.2-2.2", "bonsai": "M7.5 8a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z M12 19V13 M12 15c-2-.5-3-1.5-3-3 M12 13c1.5-.5 3-1.5 3-3 M8 22h8 M9 19h6l-.7 3H9.7z", "list": "M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01", "folder": "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "tag": "M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z M7.5 7.5h.01", "cards": "M4 6h13a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z M7 3h13a1 1 0 0 1 1 1v11", "grid": "M3 3h7v7H3z M14 3h7v7h-7z M14 14h7v7h-7z M3 14h7v7H3z", "stairs": "M3 20h5v-5h5v-5h5V5", "image": "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M21 15l-5-5L5 21", "link": "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71", "undo": "M9 14L4 9l5-5 M4 9h10.5a5.5 5.5 0 0 1 0 11H11", "redo": "M15 14l5-5-5-5 M20 9H9.5a5.5 5.5 0 0 0 0 11H13", "archive": "M21 8v13H3V8 M23 3H1v5h22z M10 12h4", "eye": "M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z", "eyeOff": "M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94 M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19 M14.12 14.12a3 3 0 1 1-4.24-4.24 M1 1l22 22", "download": "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3", "shield": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z", "clock": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 6v6l4 2", "filter": "M22 3H2l8 9.46V19l4 2v-8.54L22 3z", "external": "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6 M15 3h6v6 M10 14L21 3", "tulip": "M7.5 5.5c0 5.2 1.6 8.5 4.5 8.5s4.5-3.3 4.5-8.5l-2.4 2.2L12 4.5 9.9 7.7z M12 14v8 M12 20c-3.2 0-5-1.6-5.2-4.2 3 0 5 1.6 5.2 4.2z", "daisy": "M12 6.8C10.95 5.88 10.95 2.66 12 2.2C13.05 2.66 13.05 5.88 12 6.8zM13.56 7.44C13.46 6.05 15.74 3.77 16.81 4.19C17.23 5.26 14.95 7.54 13.56 7.44zM14.2 9C15.12 7.95 18.34 7.95 18.8 9C18.34 10.05 15.12 10.05 14.2 9zM13.56 10.56C14.95 10.46 17.23 12.74 16.81 13.81C15.74 14.23 13.46 11.95 13.56 10.56zM12 11.2C13.05 12.12 13.05 15.34 12 15.8C10.95 15.34 10.95 12.12 12 11.2zM10.44 10.56C10.54 11.95 8.26 14.23 7.19 13.81C6.77 12.74 9.05 10.46 10.44 10.56zM9.8 9C8.88 10.05 5.66 10.05 5.2 9C5.66 7.95 8.88 7.95 9.8 9zM10.44 7.44C9.05 7.54 6.77 5.26 7.19 4.19C8.26 3.77 10.54 6.05 10.44 7.44z M10.5 9a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0z M12 15.8V22 M12 20c2.8 0 4.4-1.3 4.8-3.6-2.8 0-4.5 1.3-4.8 3.6z", "clover": "M5.4 9.4a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0z M12.2 9.4a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0z M8.8 5.6a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0z M12 11.5c0 4 .6 7 3 10.5 M12 14.5c-2.2.3-4-.3-5.3-1.6", "carrot": "M15.6 8.7c1.2 1.1 1.3 3 .3 4.6l-5.4 7.6c-.9 1.3-3 .4-2.6-1.2l2.5-9c.4-1.4 2.3-2.5 4-2.2z M15.8 8.4l3-3.8 M15.8 8.4l3.8.1 M15.8 8.4l.4-4.4 M10.3 14.2l1.8.6 M9.2 17.3l1.6.5", "tomato": "M4 14a8 6.4 0 1 0 16 0a8 6.4 0 1 0 -16 0z M12 7.8C10.4 7.6 9 6.9 8 5.8c2 0 3 .3 4 1 1-.7 2-1 4-1-1 1.1-2.4 1.8-4 2z M12 7.8V4.2", "lavender": "M12 22V9.5 M11 5a1 2.2 0 1 0 2 0a1 2.2 0 1 0 -2 0z M9.6 9.2h.01 M14.4 9.2h.01 M9.2 12.8h.01 M14.8 12.8h.01 M9.6 16.4h.01 M14.4 16.4h.01 M12 22c-1.5-1.8-3.2-2.8-4.8-3 M12 22c1.5-1.8 3.2-2.8 4.8-3", "strawberry": "M12 21C6.5 17.8 4.8 13.4 5.7 10.3c.7-2.2 3.3-2.7 6.3-1.4 3-1.3 5.6-.8 6.3 1.4.9 3.1-.8 7.5-6.3 10.7z M8.8 7.4c1.3-.7 2.6-.5 3.2.6.6-1.1 1.9-1.3 3.2-.6 M12 8V4.6 M9.4 12.4h.01 M14.6 12.4h.01 M12 14.6h.01 M10 16.4h.01 M14 16.4h.01", "cherry": "M4.5 17a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z M12.5 16.2a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z M8 13.5C8 9.2 10.4 5.4 14 3.6 M16 12.7C16 9.2 15.2 6 14 3.6 M14 3.6c2.2 0 4.2 1 5.2 3-2.4.5-4.3-.5-5.2-3z", "fig": "M12 21.5c-4.4 0-6.8-2.9-6.8-6.4 0-3.1 2.2-5.2 4.4-6.4V6.4c0-1 1-1.9 2.4-1.9s2.4.9 2.4 1.9v2.3c2.2 1.2 4.4 3.3 4.4 6.4 0 3.5-2.4 6.4-6.8 6.4z M12 4.5V2.5 M10 15.5c.6 1.6 1.2 2.4 2 2.8", "jasmine": "M12 7.4C10.65 6.44 10.65 3.08 12 2.6C13.35 3.08 13.35 6.44 12 7.4zM13.52 8.51C14.02 6.92 17.21 5.89 18.09 7.02C18.05 8.45 14.85 9.49 13.52 8.51zM12.94 10.29C14.6 10.28 16.57 13 15.76 14.18C14.39 14.58 12.41 11.86 12.94 10.29zM11.06 10.29C11.59 11.86 9.61 14.58 8.24 14.18C7.43 13 9.4 10.28 11.06 10.29zM10.48 8.51C9.15 9.49 5.95 8.45 5.91 7.02C6.79 5.89 9.98 6.92 10.48 8.51z M11.1 9a0.9 0.9 0 1 0 1.8 0a0.9 0.9 0 1 0 -1.8 0z M12 15.5V22 M12 20c-2.8 0-4.4-1.3-4.8-3.6 2.8 0 4.5 1.3 4.8 3.6z M12 18.4c2.4 0 3.8-1.1 4.2-3.1-2.4 0-3.9 1.1-4.2 3.1z", "acacia": "M2.5 10.2c2-3.2 5.4-4.7 9.5-4.7s7.5 1.5 9.5 4.7c-2.1 1.6-5.5 2.3-9.5 2.3s-7.4-.7-9.5-2.3z M12 12.5V22 M12 17l-3.2-2.6 M12 15.6l3.2-2.2 M9.5 22h5", "almond": "M12 2.8c3.8 2.9 5.9 6.7 5.9 10.7 0 4.3-2.4 7.7-5.9 7.7s-5.9-3.4-5.9-7.7C6.1 9.5 8.2 5.7 12 2.8z M12 7c1.3 2.6 1.9 5.2 1.9 8.2 M12 7c-1.3 2.6-1.9 5.2-1.9 8.2", "argan": "M12 22v-5.5 M12 16.5c-2.6-.4-4.6-2-5.6-4.6 M12 16.5c2.6-.4 4.6-2 5.6-4.6 M12 19.2c-1.8 0-3.1-.6-4.2-1.7 M12 19.2c1.8 0 3.1-.6 4.2-1.7 M3.3 9.6a3.1 3.1 0 1 0 6.2 0a3.1 3.1 0 1 0 -6.2 0z M8.4 6.6a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0z M14.5 9.6a3.1 3.1 0 1 0 6.2 0a3.1 3.1 0 1 0 -6.2 0z M11 6h.01 M13.4 7.6h.01 M6 9.2h.01 M18 9.4h.01", "maple": "M12 2.5l2 3.9 2.7-1.2-.7 4.2 4.1-.9-2.6 3.6 2.1 1.8-5.2 1-.5 3.1-1.9-1-1.9 1-.5-3.1-5.2-1 2.1-1.8L4 8.5l4.1.9-.7-4.2 2.7 1.2z M12 18.4V22", "baobab": "M8.2 22c1.3-3.6.5-7.4 1.1-10.2.3-1.5 1.3-2.5 2.7-2.5s2.4 1 2.7 2.5c.6 2.8-.2 6.6 1.1 10.2 M6.6 22h10.8 M12 9.3V5 M12 9.3L8.4 6.4 M12 9.3l3.6-2.9 M10.4 3.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z M5.8 5.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z M15 5.6a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0z", "lifetree": "M5.2 9a6.8 6.8 0 1 0 13.6 0a6.8 6.8 0 1 0 -13.6 0z M12 22v-9.5 M12 14.4l-4-3.6 M12 14.4l4-3.6 M12 11V5 M12 9.4L9.4 6.8 M12 9.4l2.6-2.6 M12 18c-2.2 0-4 .8-5.2 2.4 M12 18c2.2 0 4 .8 5.2 2.4 M7.5 7.5h.01 M16.5 7.5h.01 M12 3.8h.01"};
+const APK='https://github.com/dineahmed05/namaa-site/releases/latest/download/namaa.apk';
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ic(n,s=20,w=2){
+  if(n==='pin')return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="${NI.pin}" fill="#C8955C" stroke="#7A4E2D" stroke-width="1.6"/></svg>`;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${NI[n]||NI.circle}"/></svg>`;
+}
+const logo=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h5v-5h5v-5h3" stroke="#A8E6CB" stroke-width="2.6"/><circle cx="17.3" cy="6.4" r="3.9" fill="#A8E6CB"/><path d="M15.2 6.3l1.4 1.4 2.8-3.1" stroke="#102A27" stroke-width="1.3"/><circle cx="21.2" cy="2.6" r="1.05" fill="#E7B66D"/></svg>`;
+
+const THEMES=[['الرملي الدافئ','FBF3E4,FFFAF0,3A2E1C,8A5A2B,fff,F3E3C6,8B7B63,EBDDC2'],['الأخضر الهادئ','F5F6F1,fff,19342F,123A32,fff,E4F4EC,6B7A75,E5EAE4'],['الليلي العميق','0F1A18,172624,E6F1EC,7FD6B4,0F1A18,1F3733,9DB1AA,2A3F3A'],['الأزرق الهادئ','EEF3FA,fff,172B45,2B5C9E,fff,DCE8F7,63758F,D9E3F0'],['أحادي عالي التباين','fff,fff,000,000,fff,EDEDED,404040,000'],['الوردي الناعم','FBF1F2,fff,3A1F26,B04A63,fff,F6DDE3,8A6A72,EBD5DA'],['البنفسجي','F4F1FA,fff,2A2140,6E55B5,fff,E5DEF5,7A7090,DDD6EC'],['المحيط','EDF6F7,fff,11343A,1F7A8C,fff,D5ECEF,5E7E84,CFE3E6'],['الغروب','FFF4EC,fff,3B2416,D9633A,fff,FADCCB,8F6F5B,F0D8C8']];
+const S={tab:'today',filter:0,search:false,q:'',nq:'',theme:0,mode:1,font:1,hide:false,ramadan:false,points:12,
+ tasks:[{id:1,t:'اقرأ صفحة واحدة',main:true,day:0},{id:2,t:'رتّب المكتب',day:0},{id:3,t:'احفظ 5 كلمات',main:true,day:0,g:'تعلّم الإنجليزية'},{id:4,t:'اتصل بالعائلة',day:1}],
+ habits:[['droplet','اشرب كوب ماء',false],['book','اقرأ صفحة',false],['note','اكتب 3 أسطر امتنان',false],['sun','تمدد دقيقتين',false],['zap','امشِ 10 دقائق',false]],
+ counters:[{i:'droplet',c:'#6FB1E0',t:'أكواب الماء',v:3,g:8,s:1},{i:'heart',c:'#B07CC6',t:'تسبيح',v:0,g:33,s:1},{i:'book',c:'#46B99A',t:'صفحات القراءة',v:0,g:10,s:1},{i:'zap',c:'#E58D7C',t:'دقائق الحركة',v:0,g:30,s:5}],
+ goals:[{t:'تعلّم الإنجليزية',why:'لأفهم الدروس دون ترجمة',steps:[['احفظ 5 كلمات',true],['استمع لمقطع قصير',true],['راجع كلمات الأمس',false],['اكتب ثلاث جمل',false]],obs:[]}],
+ notes:[{t:'ابدأ من هنا',pin:true,x:'# مرحبًا في دفتري\nاضغط **وضع الكتابة** وعدّل كما تشاء.\n- [ ] جرّب خانة الإنجاز\n- [x] افتح أول ملاحظة\n> خطوة واحدة تكفي\n#صبر'},{t:'أَفكارُ المشروع',x:'- فكرة أولى\n- فكرة ثانية\n#مشروع'},{t:'أذكار المساء',x:'اربطها بعادة بعد صلاة المغرب.\n#عادة'}],
+ order:['focus','counters','habits','breath','capture','three','repeats','guide']};
+let nid=10, timers=[];
+const later=(f,m)=>{const t=setTimeout(f,m);timers.push(t);return t};
+const num=n=>`<span class="n">${n}</span>`;
+
+function theme(i){S.theme=i;const c=THEMES[i][1].split(',');['bg','card','ink','pri','on','soft','muted','line'].forEach((k,j)=>document.documentElement.style.setProperty('--'+k,'#'+c[j]));$('meta[name=theme-color]').content='#'+c[0];try{localStorage.setItem('namaaTheme',i)}catch(e){}}
+function snack(msg,undo){$('.snack')?.remove();const d=document.createElement('div');d.className='snack';d.setAttribute('role','status');d.innerHTML=`<span>${esc(msg)}</span>`;if(undo){const b=document.createElement('button');b.textContent='تراجع';b.onclick=()=>{undo();d.remove();render()};d.append(b)}document.body.append(d);setTimeout(()=>d.remove(),2800)}
+function sheet(title,html){close();const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet" role="dialog" aria-label="${esc(title)}"><h2><span>${esc(title)}</span><button class="round" data-a="close" aria-label="إغلاق">${ic('x',18)}</button></h2><div id="sb">${html}</div></div>`;v.onclick=e=>{if(e.target===v){close();render()}};document.body.append(v)}
+function close(){$('.veil')?.remove();timers.forEach(clearTimeout);timers=[]}
+
+const head=(e,t,s,extra='')=>`<div class="head"><div><div class="eyebrow">${e}</div><h1>${t}</h1><div class="sub">${s}</div></div>${extra}<div class="logo">${logo(34)}</div></div>`;
+const sec=(t,a,act)=>`<div class="sec"><span>${t}</span>${a?`<button data-a="${act}">${a}</button>`:''}</div>`;
+const tip=t=>`<div class="tip">${ic('bulb',17)}<div>${t}</div></div>`;
+const acc=(icon,t,body,open)=>`<details${open?' open':''}><summary>${ic(icon,19)}<span>${t}</span>${ic('down',17)}</summary><div class="body">${body}</div></details>`;
+const list=a=>'<ul>'+a.map(x=>`<li>${ic('check',14,3)}<div>${x}</div></li>`).join('')+'</ul>';
+const table=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const download=()=>`<div class="dl"><div class="logo">${logo(32)}</div><div><b>أنت تجرّب نَماء</b>هذه نسخة توضيحية، وما تكتبه هنا لا يُحفظ.</div><a class="btn" href="${APK}">${ic('download',18)}حمّل</a></div>`;
+
+function taskRow(t){return `<div class="swipe"><div class="under"><span>أنجز</span><span>أجّل إلى غد</span></div><div class="row ${t.done?'done':''}" data-task="${t.id}"><button class="chk" data-a="done" data-i="${t.id}" aria-label="إنجاز">${t.done?ic('check',15,3):''}</button><div class="t"><b>${esc(t.t)}</b><small>${t.main?'أساسية':'إن بقي وقت'}${t.g?' · '+esc(t.g):''}${t.later?' · ربما لاحقًا':''}${t.day?' · غدًا':''}</small></div><span class="extra">${ic(t.main?'mountain':'feather',17)}</span></div></div>`}
+const counterRow=(c,i)=>`<div class="row"><span class="dot" style="color:${c.c};background:color-mix(in srgb,${c.c} 18%,transparent)">${ic(c.i,18)}</span><div class="t"><b>${esc(c.t)}</b><div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,c.v/(c.g||1)*100)}%;background:${c.c}"></i></div></div><div class="pm"><button data-a="dec" data-i="${i}" aria-label="أنقص">${ic('minus',16)}</button>${num(c.v+'/'+c.g)}<button data-a="inc" data-i="${i}" aria-label="زد">${ic('plus',16)}</button></div></div>`;
+const habitRow=(h,i)=>`<button class="row toggle ${h[2]?'done':''}" data-a="habit" data-i="${i}"><span class="dot">${ic(h[0],18)}</span><div class="t"><b>${esc(h[1])}</b></div><span class="chk ${h[2]?'on':''}">${h[2]?ic('check',15,3):''}</span></button>`;
+
+const PAGES={
+today(){
+ const today=S.tasks.filter(t=>!t.day&&!t.later), n=today.filter(t=>t.done).length;
+ let items=S.q?S.tasks.filter(t=>norm(t.t).includes(norm(S.q))):[today,S.tasks.filter(t=>t.day&&!t.done),S.tasks.filter(t=>t.done),S.tasks.filter(t=>t.later)][S.filter];
+ items=items.slice().sort((a,b)=>(b.main?1:0)-(a.main?1:0));
+ const date=new Intl.DateTimeFormat('ar-DZ',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ return head(date,'خطوة اليوم تكفي','خطوة واحدة صادقة، ثم التي تليها.',`<button class="round" data-a="about" aria-label="ما هو نَماء">${ic('help')}</button>`)+download()+
+ tip('اسحب الخطوة يسارًا لتنجزها، ويمينًا لتؤجلها. اضغط مطولًا للخيارات.')+
+ (S.ramadan?`<div class="card" style="display:flex;gap:12px;align-items:center">${ic('moon',28)}<div><b>الإفطار بعد 02:15</b><div class="muted">ابدأ بتمرات وماء، ثم انتظر دقائق قبل الوجبة.</div></div></div>`:'')+
+ `<div class="extra" style="display:flex;gap:14px;align-items:center"><div style="flex:1"><div class="muted">${num(n+' من '+today.length)} خطوات</div><div class="bar"><i style="width:${today.length?n/today.length*100:0}%"></i></div></div><span style="color:var(--acc);display:flex;gap:4px;font-weight:800">${ic('flame',18)}${num(4)}</span></div>`+
+ sec('مهامك')+(S.search?`<div class="line" style="margin-bottom:6px"><button class="chip on" data-a="nosearch" aria-label="إغلاق">${ic('x',16)}</button><input class="field" style="height:38px" id="q" value="${esc(S.q)}" placeholder="ابحث في مهامك"></div>`:
+ `<div class="chips"><button class="chip" data-a="search" aria-label="بحث">${ic('search',16)}</button>${['اليوم','قادمة','مكتملة','ربما لاحقًا'].map((f,i)=>`<button class="chip ${S.filter===i?'on':''}" data-a="filter" data-i="${i}">${f}</button>`).join('')}</div>`)+
+ `<div class="card" id="tasks">${items.map(taskRow).join('')||'<div class="muted center">لا شيء هنا. اكتب خطوة في الشريط بالأسفل.</div>'}</div>`+
+ sec('عاداتي اليوم','الكل','habits')+`<div class="card">${S.habits.map(habitRow).join('')}</div>`+
+ sec('عدّاداتي اليوم','الكل','counters')+`<div class="card">${S.counters.slice(0,4).map(counterRow).join('')}</div>`+
+ sec('ما الذي تراه هنا؟')+
+ acc('home','صفحة اليوم',list(['<b>الأهم اليوم:</b> حتى ثلاث خطوات أساسية، والباقي «إن بقي وقت».','<b>ثقل لكل خطوة:</b> ريشة أو نبتة أو صخرة، ويمكنك تغييره.','<b>تقسيم</b> المهمة الكبيرة إلى خطوات صغيرة.','<b>تذكير</b> بوقت محدد، ويمكن جعله مستمرًا حتى تنجز.','<b>تكرار</b> يومي أو أسبوعي أو شهري.','إن شعرت بالثقل، ابدأ بأخف خطوة.']))+
+ acc('send','الشريط السفلي: اكتب وهو يفهم',table(['تكتب','يصبح'],[['اقرأ صفحة غدًا','خطوة لغد'],['هدف: تعلّم الإنجليزية','هدف'],['عدّاد أكواب 8','عدّاد هدفه 8'],['+ماء','يزيد عدّاد الماء'],['ركّز 25','جلسة تركيز'],['لحظة: فكرة','ملاحظة في دفتري']])+'<p style="margin-top:8px">جرّبها الآن في الأسفل. وفي التطبيق يمكنك أيضًا أن تتكلم.</p>');
+},
+goals(){
+ return head('أهدافي','من الحلم إلى خطوات','لكل هدف «لماذا» وخطوات ونبتة تكبر معه.')+
+ tip('علّم خطوة وشاهد النبتة تكبر. اكتب «هدف: …» في الشريط لتضيف هدفًا.')+
+ S.goals.map((g,i)=>{const d=g.steps.filter(s=>s[1]).length,p=g.steps.length?d/g.steps.length:0;
+ return `<div class="card"><div class="line"><span class="dot">${ic(p>=1?'tree':p>=.5?'sprout':'seed',20)}</span><div class="t" style="flex:1"><b>${esc(g.t)}</b><div class="muted">${esc(g.why)}</div></div></div><div class="bar" style="margin:10px 0"><i style="width:${p*100}%"></i></div><div class="muted">${num(d+' من '+g.steps.length)} خطوات</div>`+
+ g.steps.map((s,j)=>`<button class="toggle ${s[1]?'done':''}" data-a="step" data-i="${i}" data-j="${j}"><span class="chk ${s[1]?'on':''}">${s[1]?ic('check',15,3):''}</span><span class="t"><b style="font-weight:600">${esc(s[0])}</b></span></button>`).join('')+
+ g.obs.map(o=>`<div class="muted" style="display:flex;gap:6px;align-items:center">${ic('flag',14)}${esc(o)}</div>`).join('')+
+ `<form class="line" data-form="step" data-i="${i}" style="margin:8px 0"><input class="input" placeholder="خطوة صغيرة جديدة"><button class="btn">أضف</button></form>
+ <form class="line" data-form="obs" data-i="${i}"><input class="input" placeholder="ما الذي يعطّلك؟"><button class="btn" aria-label="تسجيل عقبة">${ic('flag',17)}</button></form>
+ <button class="btn wide" style="margin-top:8px" data-a="plan" data-i="${i}">${ic('note',18)}خطة الهدف في دفتري</button></div>`}).join('')+
+ sec('كيف تعمل الأهداف؟')+
+ acc('target','ما الذي يحمله الهدف؟',list(['هدف <b>قريب</b> (أيام وأسابيع) أو <b>بعيد</b> (شهور وسنوات).','السبب والموعد والوقت المستهدف.','تسجيل <b>العقبات</b> وما تعلّمته.','<b>تثبيت</b> أو <b>تجميد</b> الهدف دون حذفه.','ترتيب بالضغط المطول والتحريك.']))+
+ acc('note','خطة الهدف',list(['تتحول كل تفاصيل الهدف إلى ملاحظة مكتوبة.','خطوات الهدف تظهر بدوائر تحديد.','مساحة «ملاحظاتي» لما يخطر لك.']));
+},
+notes(){
+ return head('دفتري','كتابتك مرتبة','مجموعات ووسوم وتنسيق يظهر وأنت تكتب.',`<button class="round" data-a="newnote" aria-label="ملاحظة جديدة">${ic('plus')}</button>`)+
+ `<div style="position:relative;margin-bottom:8px"><input class="input" id="nq" value="${esc(S.nq)}" placeholder="ابحث: جرّب «افكار» دون تشكيل"></div><div class="chips">${['#صبر','#مشروع','#عادة'].map(t=>`<button class="chip ${S.nq===t?'on':''}" data-a="tag" data-t="${t}">${ic('tag',14)}${t.slice(1)}</button>`).join('')}</div><div class="notes" id="nl">${noteCards()}</div>`+
+ sec('ماذا في دفتري؟')+
+ acc('folder','التنظيم',list(['مجموعات ومجلدات تغيّر شكل عرضها كما تحب.','إعادة ترتيب المجموعات والمواضيع بالضغط المطول.','سلة محذوفات 30 يومًا، ومكتبة مواضيع جاهزة.','صور متعددة وروابط خارجية داخل الملاحظة.']))+
+ acc('edit','التنسيق',table(['تكتب','يظهر'],[['# عنوان','عنوان كبير'],['**مهم**','<b>مهم</b>'],['- [ ] أرسل','خانة إنجاز'],['&gt; قول','اقتباس'],['#وسم','وسم للبحث'],['[[ملاحظة]]','رابط بين ملاحظتين']])+'<p style="margin-top:8px">أزرار التنسيق ترتَّب حسب استخدامك أو بترتيبك، ويمكن تحويل الخانات إلى مهام.</p>')+
+ acc('search','البحث',list(['يتجاهل التشكيل ويقرّب الأقرب لكلمتك.','يبحث داخل النص إن لم يجد العنوان.','وداخل الملاحظة الواحدة من قائمة النقاط الثلاث.']));
+},
+tools(){
+ const T={focus:['timer','تركيز','جلسة هادئة','#46B99A'],counters:['hash','عدّادات',S.counters.length+' عدّاد','#6FB1E0'],habits:['leaf','عادات',S.habits.filter(h=>h[2]).length+' من '+S.habits.length,'#E7B66D'],breath:['wind','أنفاس','تنفّس هادئ','#8C94E8'],capture:['edit','لحظة','التقط فكرة','#E58D7C'],three:['zap','3 دقائق','ابدأ بلا التزام','#B07CC6'],repeats:['repeat','المتكررة','مراجعة متباعدة','#5FB3B3'],guide:['help','الدليل','ما الفرق؟ وكيف؟','#C9A66B']};
+ return head('أدوات','أدوات هادئة','لحظات قصيرة تساعدك على البدء أو الهدوء.')+
+ tip('اضغط أداة لتجربها. اضغط مطولًا وحرّك لإعادة ترتيبها.')+
+ `<div class="grid" id="grid">${S.order.map(k=>`<button class="tool" data-a="tool" data-k="${k}" style="--h:${T[k][3]}">${ic(T[k][0],28)}<b>${T[k][1]}</b><small>${T[k][2]}</small></button>`).join('')}</div>`+
+ sec('تفاصيل كل أداة')+
+ acc('timer','التركيز: الهاتف جانبًا',list(['الجلسة تملأ الشاشة بالمؤقت وظل حديقتك، و<b>الخروج منها يوقفه</b>.','مدد جاهزة أو مخصصة، أو مؤقت تصاعدي، أو إحماء دقيقتين.','إطفاء الشاشة لا يوقف المؤقت.','دوّن المشتت واستمر، واربط الجلسة بمهمة أو هدف.']))+
+ acc('leaf','العادات',list(['حزم جاهزة (صحية، روحية، ذهنية) أو عادتك الخاصة.','اربط العادة بإشارة: «بعد القهوة».','ابدأ بنسخة صغيرة جدًا.','فوات يوم واحد لا يكسر السلسلة.','«مسار العادة»: 15 جلسة متباعدة على 66 يومًا.']))+
+ acc('hash','العدّادات',list(['للأذكار والماء والصفحات ودقائق الحركة.','هدف يومي وخطوة عدّ تختارها.','يبدأ من الصفر كل يوم ويحفظ سجله.','زيادة من صفحة اليوم أو من الودجت.']));
+},
+me(){
+ const locked=Math.floor(S.points/6);
+ const plants=['sprout','flower','tulip','cactus','palm','olive','lavender','rose','sunflower','wheat','pomegranate','argan','acacia','baobab','lifetree'];
+ return head('أنا','حديقتك تكبر','التقدم يُرى بهدوء، دون ضغط ولا منافسة.')+
+ `<div class="card"><div class="line">${ic('star',22)}<b style="flex:1">${num(S.points)} نقطة</b><span class="muted">كل خطوة تنجزها تزيدها</span></div><div class="plants" style="margin-top:10px">${plants.map((p,i)=>`<button class="${i>locked+1?'locked':''}" data-a="plant" data-i="${i}" data-l="${i>locked+1?1:0}" aria-label="نبتة">${ic(i>locked+1?'lock':p,22)}</button>`).join('')}</div></div>
+ <div class="card detail-only"><b>حديقة أيامك</b><div class="heat" style="margin-top:8px">${Array.from({length:70},(_,i)=>{const v=(i*7+i*i)%9;return `<i style="${v>2?`background:color-mix(in srgb,var(--pri) ${v*11}%,var(--line))`:''}"></i>`}).join('')}</div></div>`+
+ sec('المظهر')+`<div class="card"><div class="muted">الثيم: ${THEMES[S.theme][0]}</div><div class="sw" style="margin:8px 0">${THEMES.map((t,i)=>{const c=t[1].split(',');return `<button class="${i===S.theme?'on':''}" style="background:linear-gradient(135deg,#${c[0]} 50%,#${c[3]} 50%)" data-a="theme" data-i="${i}" aria-label="${t[0]}"></button>`}).join('')}</div>
+ <div class="muted">أسلوب العرض</div><div class="chips">${['هادئ','متوازن','مفصّل'].map((m,i)=>`<button class="chip ${S.mode===i?'on':''}" data-a="mode" data-i="${i}">${m}</button>`).join('')}</div>
+ <div class="muted">حجم الخط</div><input type="range" id="fs" min="0.9" max="1.2" step="0.05" value="${S.font}" style="width:100%;accent-color:var(--pri)" aria-label="حجم الخط">
+ <button class="toggle ${S.hide?'on':''}" data-a="hide"><span>إخفاء الأرقام</span><i></i></button>
+ <button class="toggle ${S.ramadan?'on':''}" data-a="ramadan"><span>معاينة وضع رمضان في صفحة اليوم</span><i></i></button></div>`+
+ sec('ما الفرق؟')+
+ acc('list','أنواع العناصر',table(['النوع','ما هو','اختره حين','مثال'],[['هدف','مشروع كبير','تريد نتيجة','تعلّم الإنجليزية'],['خطوة','عمل صغير','عندك شيء محدد','احفظ 5 كلمات'],['عادة','فعل يتكرر','المهم الاستمرار','اقرأ صفحة'],['عدّاد','رقم يزيد بلمسة','تحتاج أن تعدّ','8 أكواب ماء'],['متكررة','مراجعة متباعدة','تريد ألا تنسى','كلمة أو آية'],['ملاحظة','كتابة حرة','فكرة أو يوميات','أفكار المشروع']]))+
+ acc('sliders','أساليب العرض الثلاثة',table(['الأسلوب','ماذا ترى','يناسب'],[['هادئ','بلا أرقام ولا بطاقات إضافية','من يريد خطوته فقط'],['متوازن','وضوح دون ازدحام','الأنسب للبداية'],['مفصّل','كل الأرقام والمؤشرات','من يحب المتابعة']]))+
+ acc('sun','يوم مع نَماء',table(['الوقت','ماذا تفعل'],[['الصباح','اختر ثلاث خطوات أساسية وعلّم عادة الماء'],['قبل العمل','جلسة تركيز 25 دقيقة على الأهم'],['خلال اليوم','التقط الأفكار بـ«لحظة:»'],['المساء','أجّل ما لم يكتمل بسحبة، واكتب سطرين'],['نهاية الأسبوع','افتح «أنا» وعدّل أهدافك']]))+
+ acc('heart','لمن هو؟',list(['<b>الطالب:</b> هدف للامتحان، تركيز للمراجعة، وبطاقات متكررة للحفظ.','<b>صاحب النوبات الليلية:</b> خطوات قليلة، وساعات هدوء وقت نومك.','<b>من يحب الكتابة:</b> دفتر بوسوم وروابط.','<b>من يبدأ من الصفر:</b> أسلوب «هادئ» وعادة واحدة صغيرة.']))+
+ sec('المزايا الأخرى')+
+ acc('bell','التذكيرات',list(['تذكير يومي أو متكرر حتى تنجز.','ساعات هدوء وهدنة مؤقتة وإخفاء العناوين.','إشعار دائم لإضافة خطوة دون فتح التطبيق.']))+
+ acc('grid','ودجت الشاشة الرئيسية',list(['سبعة ودجت، منها خطوة اليوم والعادات والتركيز والعدّادات والإضافة السريعة.']))+
+ acc('moon','وضع رمضان',list(['يُكتشف تلقائيًا دون إنترنت ويختفي بعد رمضان.','عادات ومواضيع: الصيام، التوازن، الختمة، العشر الأواخر.','وقت الإفطار ونصيحة يومية، وتنبيهات السحور والإفطار.']))+
+ sec('بياناتك')+acc('shield','النسخ الاحتياطي والخصوصية',table(['الطريقة','أين تُحفظ','متى تضيع','ملاحظة'],[['يومية تلقائية','داخل التطبيق','عند حذف التطبيق','آخر 7 أيام'],['أسبوعية تلقائية','التنزيلات/Namaa','إن حذفت الملفات','أندرويد 10 فما فوق'],['تصدير يدوي','حيث تختار','إن حذفت الملف','متى شئت'],['Google Drive (اختياري، تجريبي)','مجلد Namaa في حسابك','إن حذفت المجلد أو الحساب','حساب أو حسابان، وملاحظاتك كملفات md']])+'<p style="margin-top:8px">لا حساب مطلوبًا، ويعمل دون إنترنت. ليس لنا أي وصول إلى حسابك، والتطبيق لا يرى في Drive إلا ملفاته. النسخ غير مشفّرة بكلمة سر. <a href="privacy.html">سياسة الخصوصية</a></p>')+
+ sec('التثبيت')+`<div class="card center"><div class="muted">مجاني · بلا إعلانات · أندرويد 8 فما فوق</div><a class="btn wide" style="margin-top:8px" href="${APK}">${ic('download')}حمّل التطبيق</a></div>`+
+ acc('download','خطوات التثبيت',list(['اضغط «حمّل التطبيق» وانتظر اكتمال الملف.','افتح <b>namaa.apk</b>.','إن طلب الهاتف إذنًا، اسمح للمتصفح بتثبيت تطبيقات غير معروفة.','قد يظهر تنبيه Play Protect لأن التطبيق من خارج المتجر؛ ثبّته فقط إن حمّلته من هنا.']),true)+
+ acc('clock','أول خمس دقائق',list(['اختر أسلوبك.','اكتب «هدف: تعلّم الإنجليزية».','أضف للهدف خطوة صغيرة لليوم.','أضف عادة واحدة سهلة.','أنجز خطوتك واسحبها يسارًا.']))+
+ sec('مشاكل وحلول')+[['bell','التذكيرات لا تصل','اسمح بإشعارات نَماء، وتأكد أنها مفعّلة وأن الوقت خارج ساعات الهدوء. واجعل بطارية نَماء «بلا قيود».'],['reset','التحديث لا يتثبت فوق القديم','قد تكون القديمة موقّعة بمفتاح آخر. صدّر نسخة أولًا، ثم احذفها وثبّت الجديدة واسترجع.'],['mic','الإدخال الصوتي لا يعمل','يعتمد على محرّك الصوت في هاتفك، وقد يحتاج إلى الإنترنت.'],['link','تعذّر ربط Google Drive','تأكد من الإنترنت وخدمات Google Play. الميزة تجريبية؛ أرسل لنا لقطة من الخطأ.'],['repeat','غيّرت هاتفي','صدّر نسخة من القديم وانقل الملف، أو استرجع من Google Drive.'],['eyeOff','الشاشة مزدحمة','اختر أسلوب «هادئ» وأخفِ الأدوات التي لا تحتاجها.'],['trash','حذفت ملاحظة بالخطأ','تبقى في سلة المحذوفات 30 يومًا.'],['gear','أين الإعدادات؟','من «أنا» ثم علامة الترس أعلى الصفحة.']].map(f=>acc(f[0],f[1],f[2])).join('')+
+ `<div class="chips" style="margin-top:14px"><a class="chip" href="https://t.me/dineahmed055" style="text-decoration:none">${ic('send',15)}تلجرام</a><a class="chip" href="https://instagram.com/dineahmed05" style="text-decoration:none">${ic('image',15)}إنستغرام</a><a class="chip" href="mailto:dnahmed3@gmail.com" style="text-decoration:none">${ic('note',15)}راسلنا</a><a class="chip" href="privacy.html" style="text-decoration:none">${ic('lock',15)}الخصوصية</a></div>
+ <p class="muted" dir="ltr" style="text-align:left;margin-top:12px">Namaa is an Arabic Android app for goals, tasks, habits, counters, notes and focus sessions. It works offline. Optionally you can back up your data to your own Google Drive; the app only accesses files it created. <a href="privacy.html">Privacy Policy</a></p>`;
+}};
+
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
+function noteCards(){const q=norm(S.nq.trim());const a=S.notes.map((n,i)=>[n,i]).filter(([n])=>!q||norm(n.t+' '+n.x).includes(q)).sort((a,b)=>(b[0].pin?1:0)-(a[0].pin?1:0));
+ return a.map(([n,i])=>`<button class="card note" data-a="note" data-i="${i}"><h3>${n.pin?ic('pin',15):''}<span>${esc(n.t)}</span></h3><p>${esc(n.x.replace(/[#*>]|- \[.\]/g,''))}</p></button>`).join('')||'<p class="muted">لا نتائج.</p>'}
+function md(x){return x.split('\n').map((l,i)=>{let h=esc(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[\[(.+?)\]\]/g,'<span class="tag">$1</span>').replace(/(^|\s)(#[^\s#]+)/g,'$1<span class="tag">$2</span>');let m;
+ if(m=l.match(/^- \[([ x])\] /)){const d=m[1]==='x';return `<div class="box" data-a="box" data-l="${i}"><span class="chk ${d?'on':''}">${d?ic('check',14,3):''}</span><span>${h.slice(6)}</span></div>`}
+ if(l.startsWith('# '))return `<h3>${h.slice(2)}</h3>`; if(l.startsWith('&gt;')||l.startsWith('>'))return `<blockquote>${h.replace(/^&gt;\s?/,'')}</blockquote>`;
+ if(l.startsWith('- '))return `<div>• ${h.slice(2)}</div>`; return `<div>${h||'&nbsp;'}</div>`}).join('')}
+let cur=0,writing=false,history=[];
+function noteSheet(){const n=S.notes[cur];
+ sheet(n.t,`<div class="chips"><button class="chip ${writing?'':'on'}" data-a="read">${ic('eye',15)}القراءة</button><button class="chip ${writing?'on':''}" data-a="write">${ic('edit',15)}وضع الكتابة</button><button class="chip" data-a="pinit">${ic('pin',15)}${n.pin?'إلغاء التثبيت':'تثبيت'}</button></div>`+
+ (writing?`<div class="tools">${[['undo',ic('undo',18)],['h','<b>H</b>'],['b','<b>B</b>'],['c',ic('checkCircle',18)],['l',ic('list',18)],['q','<b>”</b>'],['k',ic('link',18)],['t',ic('tag',18)]].map(b=>`<button data-a="fmt" data-f="${b[0]}" aria-label="تنسيق">${b[1]}</button>`).join('')}</div><textarea class="input" id="ed" rows="9">${esc(n.x)}</textarea>`:`<div class="card md">${md(n.x)}</div>`))}
+
+function tool(k){
+ if(k==='counters')sheet('العدّادات',`<div class="card" id="cl">${S.counters.map(counterRow).join('')}</div><div class="muted">اكتب في الشريط «عدّاد صلوات 5» لتضيف واحدًا.</div>`);
+ if(k==='habits')sheet('العادات',`<div class="card">${S.habits.map(habitRow).join('')}</div>`);
+ if(k==='capture')sheet('لحظة',`<form data-form="capture"><textarea class="input" rows="4" placeholder="ما الذي خطر لك؟"></textarea><button class="btn wide" style="margin-top:8px">احفظ في دفتري</button></form>`);
+ if(k==='breath'){sheet('أنفاس',`<p class="muted center">شهيق 4 · حبس 4 · زفير 6</p><div class="breath" id="br">استعد</div>`);
+  const step=(i)=>{const b=$('#br');if(!b)return;const [t,sc,d]=[['شهيق',1.35,4],['احبس',1.35,4],['زفير',1,6]][i%3];b.textContent=t;b.style.transitionDuration=d+'s';b.style.transform=`scale(${sc})`;later(()=>step(i+1),d*1000)};later(()=>step(0),300)}
+ if(k==='focus')sheet('التركيز',`<p class="muted">اختر المدة</p><div class="chips">${[2,15,25,45].map(m=>`<button class="chip" data-a="focus" data-m="${m}">${m===2?'إحماء دقيقتين':m+' دقيقة'}</button>`).join('')}</div>`);
+ if(k==='three')focusStart(3);
+ if(k==='repeats'){const C=[['serendipity','اكتشاف جميل بالصدفة'],['ما هو أول شيء تفعله للعادة الجديدة؟','تصغيرها حتى تصبح سهلة جدًا'],['باب','Door']];let i=0;
+  window.card=(show)=>{const c=C[i%C.length];sheet('المتكررة',`<div class="card center" style="padding:34px 16px"><b>${c[0]}</b>${show?`<p style="margin-top:14px;color:var(--pri)">${c[1]}</p>`:''}</div>${show?`<div class="line">${[['نسيت','بعد قليل'],['صعبة','غدًا'],['جيدة','بعد 3 أيام'],['سهلة','بعد أسبوع']].map(a=>`<button class="btn" style="flex:1;padding:6px" data-a="grade" data-w="${a[1]}">${a[0]}</button>`).join('')}</div>`:'<button class="btn wide" data-a="show">أظهر الجواب</button>'}`)};
+  window.nextCard=()=>{i++;card()};card()}
+ if(k==='guide')sheet('الدليل',acc('target','هدف أم خطوة؟','الهدف نتيجة بعيدة، والخطوة عمل تنجزه في جلسة.',true)+acc('leaf','عادة أم عدّاد؟','العادة: فعلتها أم لا. العدّاد: كم مرة.')+acc('repeat','تكرار أم متكررة؟','التكرار يعيد المهمة في موعد ثابت، والمتكررة تباعد المراجعة حسب جوابك.'));
+}
+let F=null;
+function focusStart(m){close();F={total:m*60,left:m*60,on:true};const d=document.createElement('div');d.className='full';d.id='full';
+ const tree=(n,x,s)=>`<g transform="translate(${x} ${120-24*s}) scale(${s})"><path d="${NI[n]}"/></g>`;
+ d.innerHTML=`<p class="muted">${m===3?'3 دقائق فقط، بلا التزام':'وقت التركيز'}</p><h2 style="margin:4px 0 18px">${esc((S.tasks.find(t=>!t.done&&!t.day)||{t:'خطوتك الآن'}).t)}</h2><div class="ring"><svg viewBox="0 0 100 100" fill="none" stroke-width="3"><circle cx="50" cy="50" r="47" stroke="var(--line)"/><circle id="arc" cx="50" cy="50" r="47" stroke="var(--pri)" stroke-linecap="round" pathLength="100" stroke-dasharray="100"/></svg><div class="clock" id="clock"></div></div><p class="muted" style="margin:18px">تنفّس، أنت على المسار</p><div class="line" style="position:relative;z-index:1"><button class="btn" data-a="pause" id="pz">${ic('pause',17)}إيقاف</button><button class="btn" data-a="plus5">${ic('plus',17)}5 دقائق</button><button class="btn" data-a="exit">${ic('x',17)}خروج</button></div>
+ <svg class="shade" viewBox="0 0 360 120" preserveAspectRatio="xMidYMax slice" fill="currentColor" stroke="currentColor" stroke-width="1.5">${tree('tree',-10,4)+tree('cypress',60,3)+tree('oak',110,4.6)+tree('palm',200,4.2)+tree('cedar',270,3.4)+tree('acacia',300,3.8)}</svg>`;
+ document.body.append(d);document.body.style.overflow='hidden';paint()}
+function paint(){if(!F||!$('#clock'))return;$('#clock').textContent=String(F.left/60|0).padStart(2,'0')+':'+String(F.left%60).padStart(2,'0');$('#arc').style.strokeDashoffset=100-F.left/F.total*100}
+function focusEnd(msg){F=null;$('#full')?.remove();document.body.style.overflow='';if(msg)snack(msg);render()}
+setInterval(()=>{if(F&&F.on&&F.left>0){F.left--;paint();if(!F.left){S.points+=3;focusEnd('أحسنت! اكتملت الجلسة')}}},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&F&&F.on){F.on=false;$('#pz').innerHTML=ic('play',17)+'استئناف'}});
+
+function parse(x){x=x.trim();if(!x)return null;let m;
+ if(m=x.match(/^هدف[:\s]+(.+)/))return{i:'target',p:'هدف جديد: '+m[1],run(){S.goals.unshift({t:m[1],why:'أضف «لماذا» في التطبيق',steps:[],obs:[]});S.tab='goals'}};
+ if(m=x.match(/^عد[ّ]?اد\s+(.+?)(?:\s+(\d+))?$/))return{i:'hash',p:'عدّاد: '+m[1]+(m[2]?' · الهدف '+m[2]:''),run(){S.counters.unshift({i:'hash',c:'#6FB1E0',t:m[1],v:0,g:+m[2]||10,s:1});snack('أُضيف العدّاد')}};
+ if(m=x.match(/^\+\s*(.+)/)){const c=S.counters.find(c=>norm(c.t).includes(norm(m[1])));if(c)return{i:'plus',p:'زيادة '+c.t,run(){c.v+=c.s;snack(c.t+': '+c.v)}}}
+ if(m=x.match(/^ركز|^ركّز/)){const n=Math.min(180,+(x.match(/\d+/)||[25])[0]||25);return{i:'timer',p:'جلسة تركيز '+n+' دقيقة',run(){focusStart(n)}}}
+ if(m=x.match(/^لحظه?ة?[:\s]+(.+)/))return{i:'note',p:'ملاحظة في دفتري',run(){S.notes.unshift({t:m[1].slice(0,40),x:m[1]});snack('حُفظت في دفتري')}};
+ const t=/غد/.test(x);const title=x.replace(/\s*غد[ًا]*(?=\s|$)/,'').trim()||x;
+ return{i:'checkCircle',p:'خطوة: '+title+' · '+(t?'غدًا':'اليوم'),run(){S.tasks.unshift({id:++nid,t:title,day:t?1:0});S.tab='today';S.filter=t?1:0;S.q='';S.search=false;snack('أُضيفت الخطوة')}}}
+const cmd=$('#cmd');
+function bar(){const p=parse(cmd.value);$('#preview').innerHTML=p?ic(p.i,15)+esc(p.p):'';$('#send').innerHTML=ic(p?'send':'mic',22,2.2)}
+cmd.oninput=bar;
+$('#form').onsubmit=e=>{e.preventDefault();const p=parse(cmd.value);if(!p){cmd.focus();return}cmd.value='';cmd.blur();bar();close();p.run();render()};
+
+const TABS=[['today','اليوم','home'],['goals','أهدافي','target'],['notes','دفتري','note'],['tools','أدوات','grid'],['me','أنا','leaf']];
+let shown='';
+function render(){
+ const opened=[...app.querySelectorAll('details')].map(d=>d.open);
+ document.body.className=['calm','','detailed'][S.mode]+(S.hide?' hide':'');
+ app.innerHTML=`<div class="${shown!==S.tab?'page':''}">${PAGES[S.tab]()}</div>`;
+ if(shown===S.tab)app.querySelectorAll('details').forEach((d,i)=>{if(i in opened)d.open=opened[i]});
+ shown=S.tab;
+ $('#nav').innerHTML=TABS.map(t=>`<button class="${S.tab===t[0]?'on':''}" data-a="tab" data-t="${t[0]}"><i>${ic(t[2],22,S.tab===t[0]?2.3:1.9)}</i>${t[1]}</button>`).join('');
+}
+function go(t){S.tab=t;try{window.history.replaceState(null,'','#'+t)}catch(e){}render();scrollTo(0,0)}
+function refreshSheet(){const h=$('.sheet h2 span')?.textContent;if(h==='العدّادات')tool('counters');else if(h==='العادات')tool('habits')}
+function complete(id){const t=S.tasks.find(t=>t.id===id);t.done=!t.done;S.points+=t.done?2:-2;if(t.done)snack('أُنجزت: '+t.t,()=>{t.done=false;S.points-=2});render()}
+
+document.addEventListener('click',e=>{
+ if(suppress){suppress=false;e.preventDefault();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+ if(a==='tab'){close();go(b.dataset.t)}
+ else if(a==='close'){close();render()}
+ else if(a==='done')complete(i)
+ else if(a==='filter'){S.filter=i;render()}
+ else if(a==='search'){S.search=true;render();$('#q').focus()}
+ else if(a==='nosearch'){S.search=false;S.q='';render()}
+ else if(a==='habit'){const h=S.habits[i];h[2]=!h[2];S.points+=h[2]?1:-1;render();refreshSheet()}
+ else if(a==='inc'||a==='dec'){const c=S.counters[i];c.v=Math.max(0,c.v+(a==='inc'?c.s:-c.s));render();refreshSheet()}
+ else if(a==='habits'||a==='counters')tool(a)
+ else if(a==='about')sheet('ما هو نَماء؟','<p>تطبيق أندرويد عربي هادئ يحوّل أهدافك الكبيرة إلى خطوات صغيرة.</p>'+list(['<b>بدل «أين أبدأ؟»</b> ثلاث خطوات أساسية ليومك.','<b>بدل تطبيقات متفرقة</b> مهام وعادات ودفتر وتركيز في مكان واحد.','<b>بدل الضغط والمقارنة</b> حديقة تنمو معك، ولا منافسة مع أحد.','هذه الصفحة تعمل مثل التطبيق: تنقّل بين الأقسام الخمسة من الأسفل وجرّب.']))
+ else if(a==='step'){const s=S.goals[i].steps[+b.dataset.j];s[1]=!s[1];S.points+=s[1]?2:-2;render()}
+ else if(a==='plan'){const g=S.goals[i],t='خطة: '+g.t;let n=S.notes.findIndex(n=>n.t===t);const x=`# ${g.t}\n> ${g.why}\n${g.steps.map(s=>`- [${s[1]?'x':' '}] ${s[0]}`).join('\n')}\n${g.obs.map(o=>'- عقبة: '+o).join('\n')}\nملاحظاتي:`;if(n<0){S.notes.unshift({t,x});n=0}else S.notes[n].x=x;go('notes');cur=n;writing=false;noteSheet()}
+ else if(a==='note'){cur=i;writing=false;history=[];noteSheet()}
+ else if(a==='newnote'){S.notes.unshift({t:'ملاحظة جديدة',x:''});cur=0;writing=true;history=[];render();noteSheet()}
+ else if(a==='read'||a==='write'){writing=a==='write';noteSheet()}
+ else if(a==='pinit'){S.notes[cur].pin=!S.notes[cur].pin;render();noteSheet()}
+ else if(a==='box'){const n=S.notes[cur],l=n.x.split('\n'),j=+b.dataset.l;l[j]=l[j].startsWith('- [x]')?l[j].replace('[x]','[ ]'):l[j].replace('[ ]','[x]');n.x=l.join('\n');noteSheet()}
+ else if(a==='fmt'){const ed=$('#ed'),f=b.dataset.f,n=S.notes[cur];if(f==='undo'){if(history.length)ed.value=history.pop()}else{history.push(ed.value);const s=ed.selectionStart,en=ed.selectionEnd,sel=ed.value.slice(s,en);const ins={h:'# '+sel,b:'**'+(sel||'مهم')+'**',c:'- [ ] '+sel,l:'- '+sel,q:'> '+sel,k:'[['+(sel||'اسم')+']]',t:'#'+(sel||'وسم')}[f];const br='hclq'.includes(f)&&s&&ed.value[s-1]!=='\n'?'\n':'';ed.setRangeText(br+ins,s,en,'end')}n.x=ed.value;ed.focus()}
+ else if(a==='tag'){S.nq=S.nq===b.dataset.t?'':b.dataset.t;render()}
+ else if(a==='tool')tool(b.dataset.k)
+ else if(a==='focus')focusStart(+b.dataset.m)
+ else if(a==='pause'){F.on=!F.on;b.innerHTML=F.on?ic('pause',17)+'إيقاف':ic('play',17)+'استئناف'}
+ else if(a==='plus5'){F.left+=300;F.total+=300;paint()}
+ else if(a==='exit')focusEnd('توقف المؤقت عند الخروج')
+ else if(a==='show')card(true)
+ else if(a==='grade'){nextCard();snack('تعود البطاقة '+b.dataset.w)}
+ else if(a==='theme'){theme(i);render()}
+ else if(a==='mode'){S.mode=i;render()}
+ else if(a==='hide'){S.hide=!S.hide;render()}
+ else if(a==='ramadan'){S.ramadan=!S.ramadan;render();if(S.ramadan)snack('ظهرت بطاقة رمضان في صفحة اليوم')}
+ else if(a==='plant')snack(b.dataset.l==='1'?'تُفتح هذه النبتة بنقاط أكثر':'من حديقتك')
+ else if(a==='opt'){const t=S.tasks.find(t=>t.id===+b.dataset.i),k=b.dataset.k;close();
+  if(k==='del'){const at=S.tasks.indexOf(t);S.tasks.splice(at,1);snack('حُذفت الخطوة',()=>S.tasks.splice(at,0,t))}
+  if(k==='later'){t.later=!t.later}if(k==='main')t.main=!t.main;
+  if(k==='split'){S.tasks.splice(S.tasks.indexOf(t),0,{id:++nid,t:'ابدأ فقط: '+t.t,day:t.day});snack('أُضيفت خطوة صغيرة من دقيقتين')}render()}
+});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.dataset.form)return;e.preventDefault();const v=f.querySelector('input,textarea').value.trim();if(!v)return;const g=S.goals[+f.dataset.i];
+ if(f.dataset.form==='step')g.steps.push([v,false]);if(f.dataset.form==='obs')g.obs.push(v);
+ if(f.dataset.form==='capture'){S.notes.unshift({t:v.slice(0,40),x:v});close();snack('حُفظت في دفتري')}render()});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='q'){S.q=t.value;const p=t.selectionStart;render();const q=$('#q');q.focus();q.setSelectionRange(p,p)}
+ if(t.id==='nq'){S.nq=t.value;$('#nl').innerHTML=noteCards()}
+ if(t.id==='ed'){S.notes[cur].x=t.value}
+ if(t.id==='fs'){S.font=+t.value;document.documentElement.style.setProperty('--fs',S.font)}});
+
+/* swipe + long press */
+let P=null,suppress=false;
+document.addEventListener('pointerdown',e=>{suppress=false;const el=e.target.closest('[data-task],#grid .tool');if(!el||e.target.closest('.chk'))return;
+ P={el,x:e.clientX,y:e.clientY,dx:0,drag:false,sw:false,task:!!el.dataset.task};
+ P.t=setTimeout(()=>{if(P&&!P.sw){P.drag=true;P.el.classList.add('lift');navigator.vibrate?.(15)}},420)});
+document.addEventListener('pointermove',e=>{if(!P)return;const dx=e.clientX-P.x,dy=e.clientY-P.y;
+ if(P.drag){if(Math.hypot(dx,dy)<10&&!P.moved)return;P.moved=true;
+  const o=document.elementFromPoint(e.clientX,e.clientY)?.closest(P.task?'[data-task]':'#grid .tool');
+  if(o&&o!==P.el){const a=P.task?P.el.parentNode:P.el,b=P.task?o.parentNode:o;const after=a.compareDocumentPosition(b)&4;b.parentNode.insertBefore(a,after?b.nextSibling:b)}return}
+ if(Math.hypot(dx,dy)>10){clearTimeout(P.t)}
+ if(P.task&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy))P.sw=true;
+ if(P.sw){P.dx=dx;P.el.style.transition='none';P.el.style.transform=`translateX(${dx}px)`;const u=P.el.previousElementSibling;u.style.opacity=1;u.style.color=dx<0?'var(--pri)':'var(--acc)';u.style.justifyContent=dx<0?'flex-end':'flex-start';u.children[0].style.display=dx<0?'':'none';u.children[1].style.display=dx<0?'none':''}});
+function end(e){if(!P)return;clearTimeout(P.t);const p=P;P=null;const cancel=e.type==='pointercancel';
+ if(p.drag){p.el.classList.remove('lift');suppress=true;setTimeout(()=>suppress=false,60);
+  if(p.moved){if(p.task){const ids=[...document.querySelectorAll('[data-task]')].map(x=>+x.dataset.task);const slots=S.tasks.map((t,i)=>ids.includes(t.id)?i:-1).filter(i=>i>=0);const sorted=ids.map(id=>S.tasks.find(t=>t.id===id));slots.forEach((s,i)=>S.tasks[s]=sorted[i])}else S.order=[...document.querySelectorAll('#grid .tool')].map(x=>x.dataset.k)}
+  else if(p.task&&!cancel){const id=+p.el.dataset.task,t=S.tasks.find(t=>t.id===id);setTimeout(()=>sheet(t.t,[['edit','main',t.main?'اجعلها إضافية':'اجعلها أساسية'],['zap','split','قسّمها: خطوة أصغر'],['clock','later',t.later?'أعدها إلى اليوم':'ربما لاحقًا'],['trash','del','حذف']].map(o=>`<button class="btn wide" style="margin-bottom:8px;justify-content:flex-start" data-a="opt" data-i="${id}" data-k="${o[1]}">${ic(o[0],18)}${o[2]}</button>`).join('')),70)}
+  return}
+ if(p.sw){suppress=true;setTimeout(()=>suppress=false,60);p.el.style.transition='';p.el.style.transform='';p.el.previousElementSibling.style.opacity=0;const id=+p.el.dataset.task,t=S.tasks.find(t=>t.id===id);
+  if(cancel)return;if(p.dx<-90){if(!t.done)complete(id)}else if(p.dx>90){const d=t.day;t.day=1;snack('أُجّلت إلى غد',()=>t.day=d);render()}}}
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+document.addEventListener('touchmove',e=>{if(P&&P.drag)e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-task],#grid'))e.preventDefault()});
+
+let th=0;try{th=+localStorage.getItem('namaaTheme')||0}catch(e){}
+theme(THEMES[th]?th:0);
+if(PAGES[location.hash.slice(1)])S.tab=location.hash.slice(1);
+bar();render();
+</script>
+</body>
+</html>
